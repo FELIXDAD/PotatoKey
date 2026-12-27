@@ -1,0 +1,51 @@
+name: Bug 反馈 / Bug Report
+description: 反馈插件报错、快捷键冲突、曲线异常或崩溃问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请尽量填写清楚 Blender 版本、插件版本和复现步骤，方便我快速定位修复。
+  - type: input
+    id: plugin_version
+    attributes:
+      label: PotatoKey 版本 / Plugin Version
+      placeholder: 例如：2.5.48
+    validations:
+      required: true
+  - type: input
+    id: host_versions
+    attributes:
+      label: Blender 与系统版本 / Blender & OS Version
+      placeholder: 例如：Win11 / Blender 5.3.1
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题所属模块 / Area
+      options:
+        - 时间线 / 快捷键 (P/S/R/T/U/修剪/分割)
+        - F9 缓动 / 速度曲线 / 数值曲线
+        - 表达式 (wiggle / loopOut 等)
+        - 3D 运动路径 / 换锚点 (Y)
+        - 父级绑定 / 模型遮罩 / 不透明度 (T)
+        - 安装 / 在线更新 / 面板打不开
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤 / What happened & How to reproduce
+      placeholder: |
+        1. 场景里选中了什么物体...
+        2. 做了什么操作或按了什么快捷键...
+        3. 实际发生了什么（可附控制台报错文字或截图）...
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或测试工程（可选）/ Screenshots or Sample File
+      description: 可以直接把截图拖进这里
