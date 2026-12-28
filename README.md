@@ -17,7 +17,7 @@
 
 习惯了 After Effects 的时间线和速度曲线，一进 Blender 就觉得 K 帧别扭？**PotatoKey** 直接在 Blender 里做了一套贴近 AE 习惯的时间线工作流，完全免费。
 
-> **说明**：本仓库用于发布安装包、更新日志以及收集 Bug 反馈与功能建议（暂不公开源代码）。
+> **已开源**：完整源代码就在这个仓库里，采用 [GPL-3.0-or-later](LICENSE) 协议。只想用插件的话，直接下载安装包就行。
 
 ### 下载与安装
 
@@ -47,6 +47,27 @@
 
 > 配合 **[PotatoDrop](https://github.com/potatomotion/PotatoDrop)** 一起用：AE 里做好的动画一键传进 Blender 后，可直接在 PotatoKey 里继续调曲线和节奏。
 
+### 源码
+
+| 文件夹 | 内容 |
+| --- | --- |
+| `potato_motion/` | Blender 插件本体（Python） |
+| `potatokey-setup/` | Windows 安装程序（C#）和打包脚本 |
+
+**直接从源码用**：把 `potato_motion` 文件夹压成 zip，在 Blender 的「偏好设置 → 插件 → 从磁盘安装」里选它。
+
+**自己打包安装程序**（Windows，需要 Python 3）：
+
+```powershell
+python potatokey-setup\package.py
+```
+
+生成的文件在 `dist`。仓库里不包含更新签名的私钥。改版自己发布的话，请换掉 `potato_motion/distribution.py` 里的更新地址和公钥。
+
+### 开源协议
+
+[GPL-3.0-or-later](LICENSE)：可以免费使用、修改和分发，商用也行；分发改过的版本时，要用同样的协议公开源码。用到的第三方内容见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
 ### 反馈 Bug / 提需求
 
 遇到报错、快捷键冲突或有功能想法，欢迎直接提 **[Issue](https://github.com/potatomotion/PotatoKey/issues/new/choose)**。
@@ -61,7 +82,7 @@
 
 **PotatoKey** brings an After Effects-style timeline, shortcuts, speed graph, and motion workflow directly into **Blender** — completely free to use.
 
-> **Note**: This repository hosts official release installers, changelogs, and issue tracking (source code is not public at this time).
+> **Open source**: the full source code lives in this repository under [GPL-3.0-or-later](LICENSE). If you just want to use the plugin, grab the installer.
 
 ### Download & Quick Start
 
@@ -88,6 +109,27 @@
 - **Pick-Whip Parenting & 3D Mattes**: Drag pick-whips to parent layers or clip objects with intersection/difference mattes.
 
 Works great alongside **[PotatoDrop](https://github.com/potatomotion/PotatoDrop)** (Illustrator / After Effects / Blender bridge).
+
+### Source Code
+
+| Folder | What's inside |
+| --- | --- |
+| `potato_motion/` | The Blender add-on (Python) |
+| `potatokey-setup/` | Windows installer (C#) and packaging script |
+
+**Run from source**: zip the `potato_motion` folder and pick it in Blender under **Preferences → Add-ons → Install from Disk**.
+
+**Build the installer** (Windows, needs Python 3):
+
+```powershell
+python potatokey-setup\package.py
+```
+
+The files land in `dist`. The private update-signing key is not in this repository. If you publish your own version, replace the update URL and public key in `potato_motion/distribution.py`.
+
+### License
+
+[GPL-3.0-or-later](LICENSE): free to use, modify and share, commercial use included. If you distribute a modified version, share its source under the same license. Third-party parts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Feedback & Contact
 
